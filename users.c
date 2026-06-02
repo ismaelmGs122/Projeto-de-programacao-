@@ -102,10 +102,15 @@ User *criar_user(User **lista, int *next_id, char *username, char *password, cha
 
             printf("\t=LOGIN=\t\n");
             printf("Username:\n");
-            scanf("%99s",username);
-            printf("Password:\n");
-            scanf("%99s",password);
+            char buf[100];
+            fgets(buf, sizeof(buf), stdin);
+            buf[strcspn(buf, "\n")] = '\0';
+            strncpy(username, buf, sizeof(username) - 1);
 
+            printf("Password:\n");
+            fgets(buf, sizeof(buf), stdin);
+            buf[strcspn(buf, "\n")] = '\0';
+            strncpy(password, buf, sizeof(password) - 1);
 
             User *user = procurar_user(lista, username);
 
@@ -147,6 +152,7 @@ User *criar_user(User **lista, int *next_id, char *username, char *password, cha
         scanf("%99s",password);
 
         printf("Nome completo:\n");
+        getchar();
         scanf("%99[^\n]", nome);
 
         printf("Introduza o seu email : \n");

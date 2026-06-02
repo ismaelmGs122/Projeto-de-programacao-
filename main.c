@@ -28,48 +28,55 @@ void criar_admin_default(User **lista, int *next_id) {
 }
  
  
-void menu_admin(Licenca **lista_licencas, int *next_id_licenca,User *lista_users) {
-    int opcao;
-    do {
-        printf("\n=== MENU ADMINISTRADOR ===\n");
-        printf("1. Gerir licencas\n");
-        printf("2. Gerir utilizadores\n");
-        printf("3. Relatorios\n");
-        printf("0. Sair\n");
-        printf("Opcao: ");
-        char buf[16];
-        fgets(buf, sizeof(buf), stdin);
-        sscanf(buf, "%d", &opcao);
+    void menu_admin(Licenca **lista_licencas, int *next_id_licenca,User *lista_users) {
+        int opcao;
+        do {
+            printf("\n=== MENU ADMINISTRADOR ===\n");
+            printf("1. Gerir licencas\n");
+            printf("2. Gerir utilizadores\n");
+            printf("3. Relatorios\n");
+            printf("0. Sair\n");
+            printf("Opcao: ");
+            char buf[16];
+            fgets(buf, sizeof(buf), stdin);
+            sscanf(buf, "%d", &opcao);
 
-        switch (opcao) {
-            case 1: {
-                int op;
-                do {
-                    printf("\n=== GERIR LICENCAS ===\n");
-                    printf("1. Adicionar licenca\n");
-                    printf("2. Listar licencas\n");
-                    printf("0. Voltar\n");
-                    printf("Opcao: ");
-                    char buf[16];
-                    fgets(buf, sizeof(buf), stdin);
-                    sscanf(buf, "%d", &op);
-                    switch(op) {
-                        case 1: adicionar_licenca(lista_licencas, next_id_licenca); break;
-                        case 2: listar_licencas(*lista_licencas); break;
-                        case 0: break;
-                        default: printf("Opcao invalida\n");
-                    }
-                } while(op != 0);
-                break;
+            switch (opcao) {
+                case 1: {
+                    int op;
+                    do {
+                        printf("\n=== GERIR LICENCAS ===\n");
+                        printf("1. Adicionar licenca\n");
+                        printf("2. Listar licencas\n");
+                        printf("3. Remover licenca\n");
+                        printf("4. Editar licenca\n");
+                        printf("5. Registar instalacao\n");
+                        printf("6. Remover instalacao\n");
+                        printf("7. Listar instalacoes de uma licenca\n");
+                        printf("0. Voltar\n");
+                        printf("Opcao: ");
+                        char buf[16];
+                        fgets(buf, sizeof(buf), stdin);
+                        sscanf(buf, "%d", &op);
+                        switch(op) {
+                            case 1: adicionar_licenca(lista_licencas, next_id_licenca);guardar_licenca(*lista_licencas); break;
+                            case 2: listar_licencas(*lista_licencas); break;
+                            case 3: remover_licenca(lista_licencas); guardar_licenca(*lista_licencas); break;
+                            case 4: editar_licenca(*lista_licencas); guardar_licenca(*lista_licencas); break;
+                            case 0: break;
+                            default: printf("Opcao invalida\n");
+                        }
+                    } while(op != 0);
+                    break;
+                }
+                case 2: validar_gestores(lista_users); guardar_users(lista_users); break;
+                case 3: printf("(em desenvolvimento)\n"); break;
+                case 0: printf("A sair...\n"); break;
+                default: printf("Opcao invalida.\n");
             }
-            case 2: validar_gestores(lista_users); guardar_users(lista_users); break;
-            case 3: printf("(em desenvolvimento)\n"); break;
-            case 0: printf("A sair...\n"); break;
-            default: printf("Opcao invalida.\n");
-        }
-    } while (opcao != 0);
-}
- 
+        } while (opcao != 0);
+    }
+    
  
 void menu_gestor() {
     int opcao;
@@ -81,6 +88,7 @@ void menu_gestor() {
         printf("0. Sair\n");
         printf("Opcao: ");
         char buf[16];
+        getchar();
         fgets(buf, sizeof(buf), stdin);
         sscanf(buf, "%d", &opcao);
  
@@ -122,9 +130,10 @@ while (l != NULL) {
         printf("1. Login\n");
         printf("0. Sair\n");
         printf("Opcao: ");
- 
         int opcao;
-        scanf("%d", &opcao);
+        char buf[16];
+        fgets(buf, sizeof(buf), stdin);
+        sscanf(buf, "%d", &opcao);
  
         switch (opcao) {
             case 1: {
@@ -134,7 +143,9 @@ while (l != NULL) {
                     printf("Utilizador nao encontrado.\n");
                     printf("Deseja registar-se? (1-Sim / 0-Nao): ");
                     int resp;
-                    scanf("%d", &resp);
+                    char buf2[16];
+                    fgets(buf2, sizeof(buf2), stdin);
+                    sscanf(buf2, "%d", &resp);
                     if (resp == 1) {
                         registar_user(&lista_users, &next_id);
                         guardar_users(lista_users);
