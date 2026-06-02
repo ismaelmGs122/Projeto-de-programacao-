@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <time.h>
 #include "structs.h"
 #include "licencas.h"
 
@@ -262,7 +263,227 @@ void editar_licenca(Licenca *lista) {
     } while(opcao != 0);
 }
 
+void relatorio_custos(Licenca *lista){
+    FILE *fp= fopen("relatorio.txt", "w");
+
+    if(fp== NULL){
+        printf("ERRO ao tentar criar o ficheiro");
+        return;
+    }
+
+    Licenca *atual = lista;
+    float total= 0;
+    while(atual!=NULL){
+        fprintf(fp,"Produto: %s\n", atual->nome_produto);
+        fprintf(fp, "Fabricante: %s\n", atual->fabricante);
+        fprintf(fp, "Custo: %.2f\n", atual->custo);
+        fprintf(fp, "-------------------\n");
+        total += atual->custo;
+        atual = atual->seguinte;
+}
+fprintf(fp, "TOTAL GASTO: %.2f\n", total);
+fclose(fp);
+printf("Relatorio gerado com sucesso!\n");
+}
 
 
+void exportar_csv(Licenca *lista){
+    FILE *fp= fopen("licencas.csv", "w");
 
+
+    if (fp== NULL){
+        printf("ERRO ao tentar abrir ficheiro");
+        return;
+    }
+    fprintf(fp, "ID,Produto,Fabricante,Tipo,Estado,Postos,Postos Usados,Custo\n");
+    Licenca *atual = lista;
+while (atual != NULL) {
+ fprintf(fp, "%d,%s,%s,%d,%d,%d,%d,%.2f\n", 
+    atual->id, 
+    atual->nome_produto, 
+    atual->fabricante,
+    atual->tipo,
+    atual->estado,
+    atual->num_de_postos,
+    atual->postos_usados,
+    atual->custo);
+    atual = atual->seguinte;
+}
+fclose(fp);
+printf("Ficheiro CSV exportado com sucesso!\n");
+}
+
+
+void exportar_txt(Licenca *lista){
+    FILE *fp = fopen("exportar.txt", "w");
+    if (fp == NULL) {
+        printf("ERRO ao tentar abrir o ficheiro\n");
+        return;
+    }
+
+    Licenca *atual = lista;
+    while (atual != NULL) {
+        fprintf(fp, "ID: %d\n", atual->id);
+        fprintf(fp, "Produto: %s\n", atual->nome_produto);
+        fprintf(fp, "Fabricante: %s\n", atual->fabricante);
+        fprintf(fp, "Tipo: %d\n", atual->tipo);
+        fprintf(fp, "Estado: %d\n", atual->estado);
+        fprintf(fp, "Postos: %d\n", atual->num_de_postos);
+        fprintf(fp, "Custo: %.2f\n", atual->custo);
+        
+        atual = atual->seguinte;
+    }
+
+    fclose(fp);
+    printf("Ficheiro TXT exportado com sucesso!\n");
+}
+
+
+void alertas_expiracao(Licenca *lista) {
+    time_t agora = time(NULL);
+    struct tm *hoje = localtime(&agora);
+    
+    int dia_hoje = hoje->tm_mday;
+    int mes_hoje = hoje->tm_mon + 1;
+    int ano_hoje = hoje->tm_year + 1900;
+    
+    printf("\t=== ALERTAS DE EXPIRACAO ===\n");
+    Licenca *atual = lista;
+int encontrou = 0;
+
+while (atual != NULL) {
+    if (atual->estado == ATIVA) {
+        int dias_val = atual->data_de_val.ano * 365 + atual->data_de_val.mes * 30 + atual->data_de_val.dia;
+        int dias_hoje = ano_hoje * 365 + mes_hoje * 30 + dia_hoje;
+        
+        if (dias_val - dias_hoje <= 30 && dias_val - dias_hoje >= 0) {
+            encontrou = 1;
+            printf("ALERTA: %s expira em %d/%d/%d\n",
+                atual->nome_produto,
+                atual->data_de_val.dia,
+                atual->data_de_val.mes,
+                atual->data_de_val.ano);
+        }
+    }
+    atual = atual->seguinte;
+}
+
+if (encontrou == 0) {
+    printf("Nenhuma licenca a expirar nos proximos 30 dias.\n");
+}
+    
+}
+void ordenar_licencas(Licenca *lista, int criterio) {
+    if (lista == NULL) return;
+
+    int trocou;
+    do {
+        trocou = 0;
+        Licenca *atual = lista;
+
+        while (atual != NULL && atual->seguinte != NULL) {
+            int trocar = 0;
+
+            if (criterio == 1) {
+                if (strcmp(atual->nome_produto, atual->seguinte->nome_produto) > 0)
+                    trocar = 1;
+            } else if (criterio == 2) {
+                int d1 = atual->data_de_aq.ano * 365 + atual->data_de_aq.mes * 30 + atual->data_de_aq.dia;
+                int d2 = atual->seguinte->data_de_aq.ano * 365 + atual->seguinte->data_de_aq.mes * 30 + atual->seguinte->data_de_aq.dia;
+                if (d1 > d2) trocar = 1;
+            } else if (criterio == 3) {
+                int d1 = atual->data_de_val.ano * 365 + atual->data_de_val.mes * 30 + atual->data_de_val.dia;
+                int d2 = atual->seguinte->data_de_val.ano * 365 + atual->seguinte->data_de_val.mes * 30 + atual->seguinte->data_de_val.dia;
+                if (d1 > d2) trocar = 1;
+            }
+if (trocar) {
+    
+    Licenca temp = *atual;
+    
+    atual->id = atual->seguinte->id;
+    strncpy(atual->nome_produto, atual->seguinte->nome_produto, sizeof(atual->nome_produto));
+    strncpy(atual->fabricante, atual->seguinte->fabricante, sizeof(atual->fabricante));
+    atual->tipo = atual->seguinte->tipo;
+    strncpy(atual->chave_atri, atual->seguinte->chave_atri, sizeof(atual->chave_atri));
+    atual->num_de_postos = atual->seguinte->num_de_postos;
+    atual->postos_usados = atual->seguinte->postos_usados;
+    atual->data_de_aq = atual->seguinte->data_de_aq;
+    atual->data_de_val = atual->seguinte->data_de_val;
+    atual->custo = atual->seguinte->custo;
+    atual->estado = atual->seguinte->estado;
+
+    atual->seguinte->id = temp.id;
+    strncpy(atual->seguinte->nome_produto, temp.nome_produto, sizeof(temp.nome_produto));
+    strncpy(atual->seguinte->fabricante, temp.fabricante, sizeof(temp.fabricante));
+    atual->seguinte->tipo = temp.tipo;
+    strncpy(atual->seguinte->chave_atri, temp.chave_atri, sizeof(temp.chave_atri));
+    atual->seguinte->num_de_postos = temp.num_de_postos;
+    atual->seguinte->postos_usados = temp.postos_usados;
+    atual->seguinte->data_de_aq = temp.data_de_aq;
+    atual->seguinte->data_de_val = temp.data_de_val;
+    atual->seguinte->custo = temp.custo;
+    atual->seguinte->estado = temp.estado;
+
+    trocou = 1;
+}
+
+            atual = atual->seguinte;
+        }
+    } while (trocou);
+}
+
+
+void relatorio_utilizacao(Licenca *lista){
+
+    FILE *fp= fopen("relatorio_utilizacao.txt", "w");
+
+    if(fp==NULL){
+        printf("ERRO ao tentar abrir o ficheiro\n");
+        return;
+    }
+    Licenca *atual = lista ;
+
+    while (atual!= NULL){
+        fprintf(fp,"Produto: %s\n", atual->nome_produto);
+        fprintf(fp,"Postos totais : %d\n", atual->num_de_postos);
+        fprintf(fp, "Postos usados: %d\n", atual->postos_usados);
+        fprintf(fp, "Postos livres: %d\n", atual->num_de_postos - atual->postos_usados);
+        atual = atual->seguinte;
+    }
+fclose(fp);
+printf("Relatorio gerado com sucesso\n");
+}
+ 
+void estatisticas_licencas(Licenca *lista ){
+    int contador = 0, posto_totais=0;
+    float custos=0;
+    Licenca *atual=lista;
+    while(atual!=NULL){
+        if (atual->estado == ATIVA){
+            contador++;
+        }
+        posto_totais += atual->num_de_postos - atual->postos_usados;
+        custos += atual->custo;
+        atual = atual->seguinte;
+    }
+    printf("Licencas Ativas : %d\n", contador );
+    printf("Postos livres : %d\n",posto_totais);
+    printf("Custo total : %.2f\n", custos);
+
+}
+
+void libertar_licencas(Licenca *lista) {
+    Licenca *atual = lista;
+    while (atual != NULL) {
+        Atribuicao *a = atual->atribuicao;
+        while (a != NULL) {
+            Atribuicao *prox = a->seguinte;
+            free(a);
+            a = prox;
+        }
+        Licenca *prox = atual->seguinte;
+        free(atual);
+        atual = prox;
+    }
+}
 

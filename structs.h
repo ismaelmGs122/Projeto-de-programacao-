@@ -70,4 +70,11 @@ typedef struct Licenca{
 }Licenca;
 
 
+typedef struct PedidoRenovacao {
+    int id;
+    int id_licenca;
+    char gestor[50];
+    int aprovado; // -1 pendente, 0 recusado, 1 aprovado
+    struct PedidoRenovacao *seguinte;
+} PedidoRenovacao;
 #endif 
