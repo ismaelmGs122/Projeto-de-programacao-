@@ -3,7 +3,7 @@
 #include <string.h>
 #include "atribuicoes.h"
 #include "structs.h"
-
+//carregar as atribuicoes guardadas no ficheiro binario para a lista ligada de cada licenca
 void carregar_atribuicoes(Licenca *lista) {
     FILE *fp = fopen(FICHEIRO_ATRIB, "rb");
     if (!fp) return;
@@ -34,7 +34,7 @@ void carregar_atribuicoes(Licenca *lista) {
 
     fclose(fp);
 }
-
+// guarda todas as atribuicoes de todas as licencas no ficheiro binario
 void guardar_atribuicoes(Licenca *lista) {
     FILE *fp = fopen(FICHEIRO_ATRIB, "wb");
     if (!fp) return;
@@ -51,7 +51,7 @@ void guardar_atribuicoes(Licenca *lista) {
 
     fclose(fp);
 }
-
+// regista uma nova instalacao de uma licenca num posto ou maquina
 void registar_atribuicao(Licenca *lista, int *next_id_atr) {
     int id_lic;
     char buf[100];
@@ -109,7 +109,7 @@ void registar_atribuicao(Licenca *lista, int *next_id_atr) {
 
     printf("Instalação registada com sucesso!\n");
 }
-
+//lista todas as instalacoes de uma licenca especifica 
 void listar_atribuicoes(Licenca *lic) {
     if (!lic || !lic->atribuicao) {
         printf("Sem atribuições.\n");
@@ -131,7 +131,7 @@ void listar_atribuicoes(Licenca *lic) {
         a = a->seguinte;
     }
 }
-
+//marca uma instalacao como desinstalada e atualiza os postos usados 
 void remover_atribuicao(Licenca *lista) {
     int id_atr;
     char buf[50];
@@ -164,7 +164,7 @@ void remover_atribuicao(Licenca *lista) {
     printf("Atribuição não encontrada.\n");
 }
 
-
+// mostra todas as instalacoes ativas de todas as licencas
 void consultar_licencas_atribuidas(User *gestor, Licenca *lista) {
 Licenca *lic = lista;
 while (lic != NULL) {
@@ -185,7 +185,7 @@ while (a != NULL) {
 lic = lic->seguinte;
 }
 }
-
+//mostra todas as instalacoes de uma licenca especifica incluido as desinstaladas 
 void consultar_historico_licenca(Licenca *lista){
     int id;
     char buf[50];

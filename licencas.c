@@ -4,7 +4,7 @@
 #include <time.h>
 #include "structs.h"
 #include "licencas.h"
-
+//permite ao admin adicionar uma nova licenca no sistema pedindo todos os dados necessario 
 void adicionar_licenca(Licenca **lista, int *next_id) {
     char buf[100];
     int opcao;
@@ -72,7 +72,7 @@ void adicionar_licenca(Licenca **lista, int *next_id) {
 }
 
 
-
+//guarda todas as licencas da lista ligada  no ficheiro binario 
 void guardar_licenca(Licenca *lista){
     FILE *fp=fopen(FICHEIRO_LICENCAS,"wb");
     if(fp==NULL){
@@ -86,7 +86,7 @@ void guardar_licenca(Licenca *lista){
     }
     fclose(fp);
 }
-
+//carrega as licencas guardadas no ficheiro binario para a lista ligada
 void carregar_licenca(Licenca **lista){
     FILE *fp= fopen(FICHEIRO_LICENCAS , "rb");
     if (fp== NULL){
@@ -116,7 +116,7 @@ void carregar_licenca(Licenca **lista){
     }
     fclose(fp);
 }
-
+//lista todas as licencas criadas com todos os seus dados 
 void listar_licencas(Licenca *lista) {
 
     Licenca *atual = lista;
@@ -147,7 +147,7 @@ printf("-------------------\n");
 }       
 }
 
-
+//remove uma licenca da lista ligada pelo seu id 
 void remover_licenca(Licenca **lista) {
     int id_a_remover;
     
@@ -175,7 +175,7 @@ sscanf(buf, "%d", &id_a_remover);
     }
     printf("Licenca nao encontrada.\n");
 }
-
+//permite ao admin editar uma licenca 
 void editar_licenca(Licenca *lista) {
     int id;
     char buf[100];
@@ -262,7 +262,7 @@ void editar_licenca(Licenca *lista) {
         }
     } while(opcao != 0);
 }
-
+// gera um ficheiro de texto com o custo de cada licenca e o total gasto   
 void relatorio_custos(Licenca *lista){
     FILE *fp= fopen("relatorio.txt", "w");
 
@@ -286,7 +286,7 @@ fclose(fp);
 printf("Relatorio gerado com sucesso!\n");
 }
 
-
+//exporta todas as licencas para um ficheiro CSV
 void exportar_csv(Licenca *lista){
     FILE *fp= fopen("licencas.csv", "w");
 
@@ -313,7 +313,7 @@ fclose(fp);
 printf("Ficheiro CSV exportado com sucesso!\n");
 }
 
-
+//exporta todas as licencas para um ficheiro de texto 
 void exportar_txt(Licenca *lista){
     FILE *fp = fopen("exportar.txt", "w");
     if (fp == NULL) {
@@ -338,7 +338,7 @@ void exportar_txt(Licenca *lista){
     printf("Ficheiro TXT exportado com sucesso!\n");
 }
 
-
+//verifica e alerta sobre as licencas que vao expirar nos proximos 30 dias 
 void alertas_expiracao(Licenca *lista) {
     time_t agora = time(NULL);
     struct tm *hoje = localtime(&agora);
@@ -373,6 +373,8 @@ if (encontrou == 0) {
 }
     
 }
+
+//ordena as licencas da lista  pelo criterio pretendido 
 void ordenar_licencas(Licenca *lista, int criterio) {
     if (lista == NULL) return;
 
@@ -432,7 +434,7 @@ if (trocar) {
     } while (trocou);
 }
 
-
+//gera um ficheiro de texto com a utilizacao de postos de cada licenca
 void relatorio_utilizacao(Licenca *lista){
 
     FILE *fp= fopen("relatorio_utilizacao.txt", "w");
@@ -453,7 +455,7 @@ void relatorio_utilizacao(Licenca *lista){
 fclose(fp);
 printf("Relatorio gerado com sucesso\n");
 }
- 
+//mostra o numero de licencas ativas, postos livres e custo total 
 void estatisticas_licencas(Licenca *lista ){
     int contador = 0, posto_totais=0;
     float custos=0;
@@ -471,7 +473,7 @@ void estatisticas_licencas(Licenca *lista ){
     printf("Custo total : %.2f\n", custos);
 
 }
-
+//liberta memoria de todas  as licencas  e as suas atribuicoes da lista ligada
 void libertar_licencas(Licenca *lista) {
     Licenca *atual = lista;
     while (atual != NULL) {

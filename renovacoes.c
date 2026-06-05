@@ -3,7 +3,7 @@
 #include <string.h>
 #include "structs.h"
 #include "renovacoes.h"
-
+//permite ao gestor solicitar a renovacao  de uma licenca ao administrador 
 void solicitar_renovacao(Licenca *lista, User *gestor, PedidoRenovacao **pedidos, int *next_id) {
     int id;
     char buf[50];
@@ -45,7 +45,7 @@ void solicitar_renovacao(Licenca *lista, User *gestor, PedidoRenovacao **pedidos
 
     printf("Pedido de renovacao enviado!\n");
 }
-
+// guarda todos os pedidos de renovacao no ficheiro binario
 void guardar_pedidos(PedidoRenovacao *lista) {
     FILE *fp = fopen(FICHEIRO_RENOVACOES, "wb");
     if (fp == NULL){
@@ -60,6 +60,9 @@ void guardar_pedidos(PedidoRenovacao *lista) {
         }
         fclose(fp);
 }
+
+
+// carrega os pedidos de renovacao guardados no ficheiro binario para a lista ligada
 void carregar_pedidos(PedidoRenovacao **lista) {
     FILE *fp= fopen(FICHEIRO_RENOVACOES, "rb");
 
@@ -91,7 +94,7 @@ void carregar_pedidos(PedidoRenovacao **lista) {
     }
     fclose(fp);
 }
-
+//mostra os pedidos de renovacao pendentes e permiteo ao admin para aprovar ou recusar 
 void aprovar_renovacoes(PedidoRenovacao *pedidos, Licenca *licencas) {
 
     PedidoRenovacao *atual = pedidos;
@@ -118,6 +121,8 @@ void aprovar_renovacoes(PedidoRenovacao *pedidos, Licenca *licencas) {
         atual = atual->seguinte;
     }
 }
+
+//liberta memoria  de todos  os pedidos da renovacao da lista ligada 
 void libertar_pedidos(PedidoRenovacao *lista) {
     PedidoRenovacao *atual = lista;
     while (atual != NULL) {

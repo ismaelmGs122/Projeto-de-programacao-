@@ -7,7 +7,7 @@
 #include "atribuicoes.h"  
 #include "renovacoes.h" 
 
-
+//cria o utilizador admin ja com username e password predefinida "admin"
 void criar_admin_default(User **lista, int *next_id) {
     User *novo = (User *)malloc(sizeof(User));
     if (novo == NULL) return;
@@ -29,7 +29,7 @@ void criar_admin_default(User **lista, int *next_id) {
     printf("Utilizador admin criado com password padrao: admin\n");
 }
 
-
+//apresenta o menu do administrador e permite aceder a todas as funcionalidades do sistema
 void menu_admin(Licenca **lista_licencas, int *next_id_licenca, User *lista_users, int *next_id_atr,PedidoRenovacao **pedidos, int *next_id_pedido) {
     int opcao;
     do {
@@ -187,7 +187,7 @@ void menu_admin(Licenca **lista_licencas, int *next_id_licenca, User *lista_user
     } while (opcao != 0);
 }
 
-
+// apresenta o menu do gestor e permite aceder as funcionalidades disponiveis para o seu perfil
 void menu_gestor(User *gestor, Licenca *lista_licencas, int *next_id_atr,PedidoRenovacao **pedidos, int *next_id_pedido) {
     int opcao = -1;
     char buf[32];
@@ -249,8 +249,8 @@ void menu_gestor(User *gestor, Licenca *lista_licencas, int *next_id_atr,PedidoR
     }
 
 
-
-    int main() {
+// funcao principal - inicializa o sistema, carrega os dados e arranca o programa
+int main() {
         User *lista_users = NULL;
         int next_id = 1;
 

@@ -4,6 +4,7 @@
 #include "structs.h"
 #include "users.h"
 
+//carrega os utilizadore guardados no ficheiro binario para  a lista ligada
 void carregar_users(User **lista){
     FILE *fp= fopen(FICHEIRO_USERS , "rb");
     if (fp== NULL){
@@ -33,6 +34,7 @@ void carregar_users(User **lista){
     fclose(fp);
 }
 
+//guarda os utilizadores guardados no ficheiro binario para a lista ligada
 void guardar_users(User *lista){
     FILE *fp=fopen(FICHEIRO_USERS,"wb");
     if(fp==NULL){
@@ -46,7 +48,8 @@ void guardar_users(User *lista){
     }
     fclose(fp);
 }
-
+ 
+//cria um novo utilizador, preenche os seus dados e adiciona-o a lista ligada
 User *criar_user(User **lista, int *next_id, char *username, char *password, char *nome, char *email, Perfil perfil, int ativo){
     
     User *novo = (User *)malloc(sizeof(User));
@@ -79,7 +82,7 @@ User *criar_user(User **lista, int *next_id, char *username, char *password, cha
     }
    return novo;
 }
-
+//vai correr a lista ligada e procurar um utilizador especifico  
     User *procurar_user(User *lista, char *username){   
         User *atual  = lista ;
         while(atual != NULL){
@@ -94,7 +97,7 @@ User *criar_user(User **lista, int *next_id, char *username, char *password, cha
 
 
 
-
+//pergunta ao utilizador os seus dados para este poder fazer login 
     User *fazer_login(User *lista){
             char username[100];
             char password[100];
@@ -132,7 +135,7 @@ User *criar_user(User **lista, int *next_id, char *username, char *password, cha
 
 
 
-
+// pede os dados do utilizador e cria uma nova conta  de gestor  pendente de validacao 
     void registar_user(User **lista, int *next_id){
         char username[100];
         char password[100];
@@ -164,6 +167,7 @@ User *criar_user(User **lista, int *next_id, char *username, char *password, cha
         return;
     }
 
+    //permite ao utilizador mudar a password 
     void mudar_password(User *utilizador, User **lista){
         char nova[50];
         char confirmar[50];
@@ -192,7 +196,7 @@ User *criar_user(User **lista, int *next_id, char *username, char *password, cha
         return;
     }
 
-
+// liberta memoria de todos os utilizadores da lista ligada 
     void libertar_users(User *lista){
         User *atual = lista;
 
@@ -204,7 +208,7 @@ User *criar_user(User **lista, int *next_id, char *username, char *password, cha
         }
     }
 
-
+// mostra ao admin os utilizadores pendentes de validacao que lhe vai permitir ativar as contas dos gestores 
 void validar_gestores(User *lista) {
     User *atual = lista;
     int encontrou = 0;
